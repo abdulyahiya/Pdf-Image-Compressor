@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Compressor</title>
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- PDF Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>✨ File Compressor</h1>
+    <p class="subtitle">Compress PDFs or Images directly in your browser</p>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-type="pdf">📄 PDF</button>
+      <button class="tab" data-type="image">🖼️ Image</button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="tab-content">
+      <!-- PDF Tab -->
+      <div id="pdfTab" class="content active">
+        <div id="dropZonePDF" class="drop-zone">
+          <p>📂 Drag & Drop your PDF here<br>or</p>
+          <input id="fileInputPDF" type="file" accept="application/pdf" hidden>
+          <button id="uploadBtnPDF" class="btn upload-btn">Choose PDF</button>
+        </div>
+        <p id="fileInfoPDF" class="file-info">No PDF selected</p>
+
+        <div class="card options-card">
+          <div class="controls">
+            <label>🎯 Target Size (KB):</label>
+            <select id="pdfSize">
+              <option value="50-100">50 – 100 KB</option>
+              <option value="100-200">100 – 200 KB</option>
+              <option value="200-300">200 – 300 KB</option>
+              <option value="300-500">300 – 500 KB</option>
+              <option value="500-1000">500 – 1000 KB</option>
+            </select>
+          </div>
+          <div class="controls">
+            <label>🖼️ Max width (px):</label>
+            <input id="pdfMaxWidth" type="number" value="1200" min="200" max="4000" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Image Tab -->
+      <div id="imageTab" class="content">
+        <div id="dropZoneIMG" class="drop-zone">
+          <p>📂 Drag & Drop your Image here<br>or</p>
+          <input id="fileInputIMG" type="file" accept="image/*" hidden>
+          <button id="uploadBtnIMG" class="btn upload-btn">Choose Image</button>
+        </div>
+        <p id="fileInfoIMG" class="file-info">No Image selected</p>
+
+        <div class="card options-card">
+          <div class="controls">
+            <label>🎯 Target Size (KB):</label>
+            <select id="imgSize">
+              <option value="50-100">50 – 100 KB</option>
+              <option value="100-200">100 – 200 KB</option>
+              <option value="200-300">200 – 300 KB</option>
+              <option value="300-500">300 – 500 KB</option>
+              <option value="500-1000">500 – 1000 KB</option>
+            </select>
+          </div>
+          <div class="controls">
+            <label>🖼️ Max width (px):</label>
+            <input id="imgMaxWidth" type="number" value="1200" min="200" max="4000" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compress Button -->
+    <button id="compressBtn" class="btn primary" disabled>🚀 Compress</button>
+
+    <!-- Progress -->
+    <div id="progress" class="progress hidden">
+      <div id="progressBar" class="progress-bar"></div>
+      <div id="progressText" class="progress-text">Working...</div>
+    </div>
+
+    <!-- Result -->
+    <div id="result" class="result hidden">
+      <p>✅ Compression complete</p>
+      <p>Original: <b id="origSize"></b> — Compressed: <b id="newSize"></b></p>
+      <a id="downloadLink" class="btn success" download="">⬇️ Download</a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+/* Base */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 50px 20px;
+  margin: 0;
+  transition: background 0.5s;
+}
+
+.container {
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  padding: 35px 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 550px;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  color: #4f46e5;
+}
+
+.subtitle {
+  color: #4b5563;
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.tab {
+  padding: 12px 25px;
+  margin: 0 8px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-weight: 500;
+  transition: 0.3s all;
+}
+.tab:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.tab.active {
+  background: #4f46e5;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(79,70,229,0.3);
+}
+
+/* Tab Content */
+.content {
+  display: none;
+  animation: fadeIn 0.5s ease-in;
+}
+.content.active { display: block; }
+
+/* Drop Zone */
+.drop-zone {
+  border: 2px dashed #4f46e5;
+  padding: 35px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: 0.3s all;
+  background: #f9f9ff;
+}
+.drop-zone.dragover {
+  background: rgba(79,70,229,0.1);
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px rgba(79,70,229,0.15);
+}
+
+.file-info {
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Cards & Controls */
+.card {
+  background: #f0f4ff;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  text-align: left;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+.card:hover { transform: translateY(-3px); }
+
+.controls {
+  margin-bottom: 15px;
+}
+.controls label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+input[type="number"], select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  transition: 0.3s;
+}
+input[type="number"]:focus, select:focus { border-color: #4f46e5; outline: none; }
+
+/* Buttons */
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s all;
+  font-size: 1rem;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+.upload-btn { background: #4f46e5; color: #fff; }
+.primary { background: #6366f1; color: #fff; width: 100%; margin-top: 10px; }
+.success { background: #10b981; color: #fff; text-decoration: none; }
+
+/* Progress Bar */
+.progress {
+  height: 28px;
+  background: #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 25px 0;
+  position: relative;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  transition: width 0.3s ease-in-out;
+}
+.progress-text {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.95rem;
+  color: #fff;
+  font-weight: bold;
+  line-height: 28px;
+}
+
+/* Result */
+.result {
+  background: #e0f7f4;
+  border: 1px solid #10b981;
+  padding: 18px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+.result p { margin: 8px 0; color: #065f46; font-weight: 500; }
+
+.hidden { display: none; }
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
